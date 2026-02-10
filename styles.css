@@ -80,3 +80,27 @@
 #activationForm input::placeholder {
     color: rgba(107, 114, 128, 0.7);
 }
+
+/* Horizontal Scrolling Container */
+#commentsContainer {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(99, 102, 241, 0.3) transparent;
+}
+
+#commentsContainer::-webkit-scrollbar {
+    height: 6px;
+}
+
+#commentsContainer::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#commentsContainer::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.3);
+    border-radius: 3px;
+}
+
+#commentsContainer::-webkit-scrollbar-thumb:hover {
+    background: rgba(99, 102, 241, 0.5);
+}
+

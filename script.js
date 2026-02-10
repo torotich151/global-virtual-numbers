@@ -1113,6 +1113,11 @@ function scrollToCountries() {
     document.getElementById('countries').scrollIntoView({ behavior: 'smooth' });
 }
 
+// Scroll to testimonials section
+function scrollToTestimonials() {
+    document.getElementById('testimonials').scrollIntoView({ behavior: 'smooth' });
+}
+
 // Form validation and submission
 function proceedToCheckout() {
     const fullName = document.getElementById('fullName').value.trim();
@@ -1168,6 +1173,24 @@ function proceedToCheckout() {
 function validateEmail(email) {
     const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return re.test(email);
+}
+
+// Horizontal scroll for comments
+function scrollComments(direction) {
+    const container = document.getElementById('commentsContainer');
+    const scrollAmount = 400; // Scroll by one card width + gap
+    
+    if (direction === 'left') {
+        container.scrollBy({
+            left: -scrollAmount,
+            behavior: 'smooth'
+        });
+    } else {
+        container.scrollBy({
+            left: scrollAmount,
+            behavior: 'smooth'
+        });
+    }
 }
 
 // Close modal on escape key
