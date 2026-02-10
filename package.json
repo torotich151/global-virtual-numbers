@@ -1,0 +1,28 @@
+{
+  "name": "global-virtual-numbers-backend",
+  "version": "1.0.0",
+  "description": "Backend for OTP emailing and Supabase integration",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test_otp_flow.js",
+    "test:rest": "node test_otp_rest.js",
+    "setup": "node setup-tables.js",
+    "debug": "node debug-supabase.js",
+    "create-tables": "node create-tables-manual.js",
+    "demo": "node live-demo.js",
+    "demo:heavy": "node live-demo.js 20 1000",
+    "preview": "echo 'Open LIVE_PREVIEW.html in your browser' && echo 'File path: file://$(pwd)/LIVE_PREVIEW.html'",
+    "live": "echo 'Open REAL-USERS-LIVE.html in your browser at: file://$(pwd)/REAL-USERS-LIVE.html'",
+    "monitor": "echo 'Starting server and opening real-time monitor...' && npm start &",
+    "open-live": "bash open-live-monitor.sh"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.32.0",
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "nodemailer": "^6.9.4"
+  }
+}

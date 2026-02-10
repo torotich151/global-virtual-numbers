@@ -1,0 +1,67 @@
+{
+  "name": "global-virtual-numbers",
+  "version": 2,
+  "builds": [
+    {
+      "src": "server.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "index.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "styles.css",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "script.js",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*\\.(js|css|html|json|png|jpg|jpeg|svg|gif|webp|ico))",
+      "dest": "/$1"
+    },
+    {
+      "src": "/send-otp",
+      "dest": "/server.js",
+      "methods": ["POST"]
+    },
+    {
+      "src": "/verify-otp",
+      "dest": "/server.js",
+      "methods": ["POST"]
+    },
+    {
+      "src": "/auth/(.*)",
+      "dest": "/server.js",
+      "methods": ["POST", "GET"]
+    },
+    {
+      "src": "/health",
+      "dest": "/server.js",
+      "methods": ["GET"]
+    },
+    {
+      "src": "/logs/(.*)",
+      "dest": "/server.js",
+      "methods": ["GET"]
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ],
+  "env": {
+    "SUPABASE_URL": "@supabase_url",
+    "SUPABASE_SERVICE_ROLE_KEY": "@supabase_service_role_key",
+    "SUPABASE_ANON_KEY": "@supabase_anon_key",
+    "SMTP_HOST": "@smtp_host",
+    "SMTP_PORT": "@smtp_port",
+    "SMTP_USER": "@smtp_user",
+    "SMTP_PASS": "@smtp_pass",
+    "FROM_EMAIL": "@from_email"
+  }
+}
