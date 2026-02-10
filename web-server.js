@@ -3,7 +3,7 @@ const express = require('express');
 const path = require('path');
 const app = express();
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Serve static files from the current directory
 app.use(express.static(__dirname));
@@ -13,41 +13,23 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-// API proxy to backend
-app.post('/send-otp', express.json(), async (req, res) => {
-    try {
-        const response = await fetch('http://localhost:54321/send-otp', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(req.body)
-        });
-        const data = await response.json();
-        res.status(response.status).json(data);
-    } catch (err) {
-        res.status(500).json({ error: err.message });
-    }
+// Serve index.html for any route (SPA)
+app.get('*', (req, res) => {
+    res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-app.post('/verify-otp', express.json(), async (req, res) => {
-    try {
-        const response = await fetch('http://localhost:54321/verify-otp', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(req.body)
-        });
-        const data = await response.json();
-        res.status(response.status).json(data);
-    } catch (err) {
-        res.status(500).json({ error: err.message });
-    }
+app.listen(PORT, () => {
+    console.log('\n╔════════════════════════════════════════════════════════╗');
+    console.log('║                                                        ║');
+    console.log('║           Global Virtual Numbers - Frontend            ║');
+    console.log('║                                                        ║');
+    console.log(`║  📌 Server listening on: http://localhost:${PORT}         ║`);
+    console.log('║                                                        ║');
+    console.log('│  Open in browser to view the website                   ║');
+    console.log('║                                                        ║');
+    console.log('╚════════════════════════════════════════════════════════╝');
+    console.log('\n');
 });
-
-app.get('/health', async (req, res) => {
-    try {
-        const response = await fetch('http://localhost:54321/health');
-        const data = await response.json();
-        res.json(data);
-    } catch (err) {
         res.status(500).json({ status: 'unhealthy', error: err.message });
     }
 });
