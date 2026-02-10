@@ -659,17 +659,55 @@
                     </div>
                 </div>
 
+                <!-- User Information Form -->
+                <div class="bg-white/5 rounded-2xl p-6 mb-6 border border-white/10">
+                    <h4 class="font-bold mb-4 text-accent">Activation Information</h4>
+                    <p class="text-sm text-gray-400 mb-4">Complete your details to receive the activated number and verification guides</p>
+                    
+                    <form id="activationForm" class="space-y-4">
+                        <!-- Full Name -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">
+                                <i class="fas fa-user mr-2 text-accent"></i>Full Name
+                            </label>
+                            <input type="text" id="fullName" placeholder="Enter your full name" 
+                                   class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/50 transition"
+                                   required>
+                        </div>
+
+                        <!-- Email -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">
+                                <i class="fas fa-envelope mr-2 text-accent"></i>Email Address
+                            </label>
+                            <input type="email" id="email" placeholder="Enter your email address" 
+                                   class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/50 transition"
+                                   required>
+                        </div>
+
+                        <!-- Phone Number with Country Code -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">
+                                <i class="fas fa-phone mr-2 text-accent"></i>Phone Number (with country code)
+                            </label>
+                            <input type="text" id="phoneNumber" placeholder="e.g., +254712345678" 
+                                   class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/50 transition"
+                                   required>
+                        </div>
+                    </form>
+                </div>
+
                 <div class="space-y-3 mb-6">
                     <div class="flex items-center gap-3 text-sm text-gray-400 mb-4">
                         <i class="fas fa-shield-alt text-green-400"></i>
                         <span>Secure payment via Pesapal</span>
                     </div>
                     
-                    <a href="https://store.pesapal.com/globalventures" target="_blank" 
+                    <button onclick="proceedToCheckout()" 
                        class="block w-full py-4 rounded-xl bg-gradient-to-r from-accent to-orange-600 hover:shadow-lg hover:shadow-accent/50 transition text-center font-bold text-lg text-black">
                         <i class="fas fa-lock mr-2"></i>
                         Proceed to Secure Checkout
-                    </a>
+                    </button>
                     
                     <button onclick="closeModal()" class="block w-full py-3 rounded-xl glass hover:bg-white/10 transition text-center font-medium text-gray-400">
                         Cancel

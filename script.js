@@ -1071,6 +1071,10 @@ function openPurchaseModal(number) {
     document.getElementById('modalFlag').textContent = selectedCountry.flag;
     document.getElementById('modalCountry').textContent = selectedCountry.name;
     document.getElementById('modalNumber').textContent = number;
+    // Reset form when opening modal
+    document.getElementById('activationForm').reset();
+    // Store the current number for later use
+    window.currentPurchaseNumber = number;
     document.getElementById('purchaseModal').classList.remove('hidden');
 }
 
@@ -1107,6 +1111,63 @@ function toggleMobileMenu() {
 
 function scrollToCountries() {
     document.getElementById('countries').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Form validation and submission
+function proceedToCheckout() {
+    const fullName = document.getElementById('fullName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phoneNumber = document.getElementById('phoneNumber').value.trim();
+
+    // Validation
+    if (!fullName) {
+        alert('Please enter your full name');
+        return;
+    }
+    
+    if (!email || !validateEmail(email)) {
+        alert('Please enter a valid email address');
+        return;
+    }
+    
+    if (!phoneNumber) {
+        alert('Please enter your phone number with country code');
+        return;
+    }
+
+    // Validate phone number format (should start with + and contain only digits and +)
+    if (!/^\+\d{1,3}\d{6,}$/.test(phoneNumber.replace(/\s/g, ''))) {
+        alert('Please enter a valid phone number with country code (e.g., +254712345678)');
+        return;
+    }
+
+    // Store user data in localStorage for reference
+    const userData = {
+        fullName,
+        email,
+        phoneNumber,
+        country: selectedCountry.name,
+        countryCode: selectedCountry.code,
+        purchasedNumber: window.currentPurchaseNumber,
+        timestamp: new Date().toISOString()
+    };
+    
+    localStorage.setItem('pendingPurchaseData', JSON.stringify(userData));
+    
+    // Show success message before redirecting
+    alert(`Thank you, ${fullName}! You'll receive activation details and verification guides at ${email} after payment is processed.`);
+    
+    // Redirect to Pesapal checkout
+    window.open('https://store.pesapal.com/globalventures', '_blank');
+    
+    // Close modal
+    closeModal();
+}
+
+// Email validation helper
+function validateEmail(email) {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(email);
 }
 
 // Close modal on escape key

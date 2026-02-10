@@ -67,3 +67,16 @@
 .auth-form input { display: block; width: 100%; padding: 12px; margin-bottom: 8px; border-radius: 8px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); color: #fff; }
 .auth-form button { padding: 10px 16px; border-radius: 999px; }
 
+/* Form Input Styles for Activation Form */
+#activationForm input {
+    transition: all 0.3s ease;
+}
+
+#activationForm input:focus {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgb(99, 102, 241);
+}
+
+#activationForm input::placeholder {
+    color: rgba(107, 114, 128, 0.7);
+}
